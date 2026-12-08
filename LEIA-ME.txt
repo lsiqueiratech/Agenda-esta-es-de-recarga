@@ -1,0 +1,100 @@
+﻿AGENDA DE RECARGA - estações de recarga de notebook (PHP + SQLite)
+=================================================================
+
+COMO COLOCAR PARA FUNCIONAR (Windows)
+
+1) Instale o PHP (uma vez só)
+   - Entre em https://www.php.net/downloads.php?os=windows
+   - Baixe o arquivo ZIP "x64 Non Thread Safe".
+   - Crie uma pasta chamada "php" DENTRO desta pasta do projeto e extraia
+     o ZIP nela. O resultado deve ser:  agenda-recarga\php\php.exe
+   - Instale o Visual C++ Redistributable x64:
+     https://aka.ms/vc14/vc_redist.x64.exe
+   Se você já usa XAMPP em C:\xampp, não precisa fazer este passo.
+
+   Não é preciso instalar o SQLite: ele já vem junto com o PHP.
+
+2) Extraia este projeto em uma pasta simples, por exemplo C:\agenda-recarga
+
+3) Dê dois cliques em "iniciar-windows.bat"
+   O navegador abre em http://127.0.0.1:8080/
+   No primeiro acesso você cria o SEU login de administrador.
+   Essa tela só funciona no próprio computador servidor.
+   Se aparecer um aviso do Firewall do Windows, marque "Redes privadas"
+   e clique em "Permitir acesso".
+
+4) No painel de administrador:
+   - Estações: cadastre as estações de recarga.
+   - Horários: cadastre os horários de aula e os dias da semana.
+   - Ajustes: veja o endereço que os usuários devem digitar.
+
+5) Libere o acesso na rede
+   - Clique com o botão direito em "liberar-firewall.bat" e escolha
+     "Executar como administrador".
+   - No Windows, a rede em uso deve estar como "Privada"
+     (Configurações > Rede e Internet > propriedades da conexão).
+
+6) Os usuários, conectados à MESMA rede, abrem no navegador do celular ou
+   computador:   http://IP-DO-SEU-PC:8080/     (ex.: http://192.168.0.10:8080/)
+
+
+DIA A DIA
+- O PC precisa estar ligado, sem entrar em suspensão, e com a janela preta
+  do servidor aberta.
+- Para o endereço não mudar, peça para reservar um IP fixo para o seu PC
+  no roteador ("reserva DHCP").
+- Para iniciar junto com o Windows: tecle Win+R, digite shell:startup e
+  coloque ali um ATALHO para o iniciar-windows.bat.
+
+
+REGRAS DA AGENDA
+- Cada estação aceita uma reserva por horário e por dia.
+- Cada usuário pode ter uma estação por horário (o admin não tem esse limite).
+- Usuários reservam com até 14 dias de antecedência (mude em Ajustes).
+- Usuários cancelam apenas as próprias reservas; o admin cancela qualquer uma.
+- Cancelou, a estação volta a ficar livre na hora.
+- Remover ou desativar uma estação, ou remover um horário, cancela as
+  reservas futuras ligadas a ele (a pessoa vê isso em "Minhas reservas").
+- Horários que se sobrepõem no mesmo dia não são aceitos.
+
+
+BACKUP
+Feche a janela do servidor e copie a pasta "data" inteira.
+Para restaurar, coloque a pasta de volta.
+Para começar do zero, apague os arquivos "agenda.sqlite*" dentro de "data".
+
+
+ESQUECI A SENHA DE ADMIN
+Dê dois cliques em "redefinir-senha-admin.bat".
+
+
+PROBLEMAS COMUNS
+- Outros aparelhos não abrem a página:
+  * confira o IP e o ":8080" no final;
+  * confira se o firewall foi liberado e a rede está como "Privada";
+  * se alguma vez você clicou em "Cancelar" no aviso do Firewall, apague a
+    regra de BLOQUEIO do php.exe em "Firewall do Windows com Segurança
+    Avançada > Regras de Entrada";
+  * algumas redes Wi-Fi (escolas, redes de visitantes) impedem que um
+    aparelho enxergue o outro ("isolamento de clientes"). Peça à TI.
+- "PHP não encontrado": refaça o passo 1.
+- Erro na página: veja o arquivo data\erros.log
+- Quer outra porta: troque 8080 nos arquivos .bat.
+
+
+SEGURANÇA
+- Use somente na rede local. NÃO redirecione a porta no roteador para a
+  internet.
+- O acesso é por HTTP (sem criptografia): oriente os usuários a não usar
+  uma senha que usem em banco, e-mail etc.
+- O servidor embutido do PHP atende bem um grupo pequeno. Se houver muita
+  gente ao mesmo tempo e ficar lento, use o Apache do XAMPP, apontando o
+  DocumentRoot para a pasta "public".
+
+
+ESTRUTURA
+  config.php        nome do app e fuso horário
+  public/           páginas acessadas pelo navegador
+  public/admin/     painel do administrador
+  app/              banco de dados, login e regras
+  data/             banco SQLite (criado no primeiro uso)

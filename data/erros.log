@@ -1,0 +1,30 @@
+[08-Dec-2026 08:12:10 America/Sao_Paulo] PDOException: SQLSTATE[HY000]: General error: 5 database is locked in /home/lucas/Documentos/agenda-recarga/app/db.php:93
+Stack trace:
+#0 /home/lucas/Documentos/agenda-recarga/app/db.php(93): PDOStatement->execute()
+#1 /home/lucas/Documentos/agenda-recarga/app/auth.php(112): consulta()
+#2 /home/lucas/Documentos/agenda-recarga/public/login.php(10): entrar()
+#3 {main}
+[08-Dec-2026 08:12:15 America/Sao_Paulo] PDOException: SQLSTATE[HY000]: General error: 5 database is locked in /home/lucas/Documentos/agenda-recarga/app/db.php:93
+Stack trace:
+#0 /home/lucas/Documentos/agenda-recarga/app/db.php(93): PDOStatement->execute()
+#1 /home/lucas/Documentos/agenda-recarga/app/auth.php(112): consulta()
+#2 /home/lucas/Documentos/agenda-recarga/public/login.php(10): entrar()
+#3 {main}
+[08-Dec-2026 08:12:36 America/Sao_Paulo] PDOException: SQLSTATE[HY000]: General error: 5 database is locked in /home/lucas/Documentos/agenda-recarga/app/db.php:93
+Stack trace:
+#0 /home/lucas/Documentos/agenda-recarga/app/db.php(93): PDOStatement->execute()
+#1 /home/lucas/Documentos/agenda-recarga/app/auth.php(112): consulta()
+#2 /home/lucas/Documentos/agenda-recarga/public/login.php(10): entrar()
+#3 {main}
+[08-Dec-2026 08:12:48 America/Sao_Paulo] PDOException: SQLSTATE[HY000]: General error: 5 database is locked in /home/lucas/Documentos/agenda-recarga/app/db.php:93
+Stack trace:
+#0 /home/lucas/Documentos/agenda-recarga/app/db.php(93): PDOStatement->execute()
+#1 /home/lucas/Documentos/agenda-recarga/app/auth.php(112): consulta()
+#2 /home/lucas/Documentos/agenda-recarga/public/login.php(10): entrar()
+#3 {main}
+[08-Dec-2026 08:13:00 America/Sao_Paulo] PDOException: SQLSTATE[HY000]: General error: 5 database is locked in /home/lucas/Documentos/agenda-recarga/app/db.php:93
+Stack trace:
+#0 /home/lucas/Documentos/agenda-recarga/app/db.php(93): PDOStatement->execute()
+#1 /home/lucas/Documentos/agenda-recarga/app/auth.php(112): consulta()
+#2 /home/lucas/Documentos/agenda-recarga/public/login.php(10): entrar()
+#3 {main}
